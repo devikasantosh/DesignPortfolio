@@ -102,7 +102,7 @@ body {
 }
 
 .main-nav a.active {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 
@@ -2715,7 +2715,7 @@ nav ul li {
 nav ul li a {
     text-decoration: none;
     color: #f6f4d2;
-    font-weight: bold;
+    font-weight: 600;
 }
 
 /* Hover state */
