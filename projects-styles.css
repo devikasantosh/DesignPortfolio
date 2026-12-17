@@ -59,6 +59,9 @@ header, footer {
     padding: 20px;
     text-align: center;
     overflow: hidden;
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow-x: clip;
 }
 
 header::after, footer::after {
