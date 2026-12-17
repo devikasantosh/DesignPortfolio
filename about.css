@@ -1955,7 +1955,6 @@ body {
 
 .hero-statement h2 {
 
-    max-width: 750px;
 
     margin: 0 auto;
 
@@ -1971,14 +1970,12 @@ body {
 
     letter-spacing: -0.03em;
 }
-
 .hero-statement h2 em {
-
-    color: #d9c8d5;
-
-    font-style: italic;
+  color: #d9c8d5;
+  font-style: italic;
+  font-size: clamp(1.25rem, 2vw, 1.5625rem); /* Scales smoothly up to 25px */
+  font-weight: 400; /* Resets bold weight so the italic isn't thick */
 }
-
 
 /* Description */
 
@@ -3473,4 +3470,169 @@ header nav::-webkit-scrollbar {
 .social-svg {
   width: 2rem;
   height: 2rem;
+}
+
+
+.tarot-deck-wrapper {
+  /* Accent Palette */
+  --accent-plum-deep: #573B53;
+  --accent-plum-mid: #765F72;
+  --accent-plum-muted: #876F82;
+  --accent-rose: #D85F7C;
+
+  /* Neutral Cardstock Tones */
+  --card-parchment: #F4EFE6;
+  --card-ink: #2B2429;
+  --card-ink-soft: #4A4047;
+
+  /* Locks all 3 cards in a single row on laptops */
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  max-width: 1020px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.tarot-deck-wrapper *,
+.tarot-deck-wrapper *::before,
+.tarot-deck-wrapper *::after {
+  box-sizing: inherit;
+}
+
+.tarot-deck-wrapper .tarot-spread-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tarot-deck-wrapper .tarot-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 5;
+  border-radius: 7px;
+  overflow: hidden;
+
+  /* Full-bleed background image inside the cardstock */
+  background-color: var(--card-parchment);
+  background-image: var(--card-bg);
+  background-size: cover;
+  background-position: center top;
+
+  /* Thick physical cardstock edge + soft ambient drop shadow */
+  border: 6px solid var(--card-parchment);
+  box-shadow: 0 10px 24px rgba(43, 36, 41, 0.16),
+              0 2px 6px rgba(43, 36, 41, 0.1);
+
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: default;
+}
+
+.tarot-deck-wrapper .tarot-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 36px rgba(43, 36, 41, 0.22),
+              0 6px 14px rgba(87, 59, 83, 0.18);
+}
+
+/* Soft parchment wash so your artwork fades seamlessly into the title & tagline */
+.tarot-deck-wrapper .tarot-card__paper-tint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(244, 239, 230, 0.08) 0%,
+    rgba(244, 239, 230, 0.18) 50%,
+    rgba(244, 239, 230, 0.88) 73%,
+    rgba(244, 239, 230, 0.98) 88%,
+    rgba(244, 239, 230, 1) 100%
+  );
+  z-index: 1;
+}
+
+/* Classic Tarot Double-Line Border Frame */
+.tarot-deck-wrapper .tarot-card__frame {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  width: 100%;
+  border: 1.5px solid var(--accent-plum-muted);
+  padding: 1.1rem 1.25rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.tarot-deck-wrapper .tarot-card__frame::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(135, 111, 130, 0.45);
+  pointer-events: none;
+}
+
+.tarot-deck-wrapper .tarot-card__header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.tarot-deck-wrapper .tarot-card__numeral {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--accent-plum-deep);
+  background: var(--card-parchment);
+  padding: 0.15rem 0.85rem;
+  border: 1px solid var(--accent-plum-muted);
+}
+
+.tarot-deck-wrapper .tarot-card__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tarot-deck-wrapper .tarot-card__title {
+  margin: 0 0 0.3rem 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--card-ink);
+}
+
+.tarot-deck-wrapper .tarot-card__tagline {
+  margin: 0;
+  width: 88%;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--accent-rose);
+}
+
+/* Recruiter-friendly paragraph cleanly positioned beneath the card */
+.tarot-deck-wrapper .tarot-spread-item__bio {
+  margin: 1.15rem 0 0 0;
+  padding: 0 0.35rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 300;
+  line-height: 1.65;
+  text-align: center;
+  color: var(--card-ink-soft);
+}
+
+/* Stack cleanly on tablets & phones */
+@media (max-width: 820px) {
+  .tarot-deck-wrapper {
+    grid-template-columns: 1fr;
+    max-width: 340px;
+    gap: 2.75rem;
+  }
 }
