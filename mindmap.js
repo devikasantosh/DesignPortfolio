@@ -48,12 +48,12 @@
     ];
 
     const edgesData = [
-      // Inner Core Loop
+      // Inner Core Loop (all positive values curve inward around the clockwise loop)
       { from: 'story',       to: 'design',      color: '#222',    curve: 25 },
       { from: 'design',      to: 'experience',  color: '#222',    curve: 25 },
-      { from: 'experience',  to: 'technology',  color: '#222',    curve: 15 },
-      { from: 'technology',  to: 'people',      color: '#222',    curve: -15 },
-      { from: 'people',      to: 'story',       color: '#222',    curve: -15 },
+      { from: 'experience',  to: 'technology',  color: '#222',    curve: 18 },
+      { from: 'technology',  to: 'people',      color: '#222',    curve: 22 },
+      { from: 'people',      to: 'story',       color: '#222',    curve: 22 },
 
       // Branch Connections
       { from: 'story',       to: 'concept',     color: '#6bd484', curve: -15 },
@@ -70,6 +70,7 @@
       { from: 'interactive', to: 'lbe',         color: '#eb6546', curve: 0 },
 
       { from: 'technology',  to: 'unity',       color: '#e5b842', curve: 5 },
+      { from: 'technology',  to: 'threejs',     color: '#e5b842', curve: -18 },
       { from: 'technology',  to: 'arduino',     color: '#e5b842', curve: 10 },
       { from: 'technology',  to: 'csharp',      color: '#e5b842', curve: 15 },
       { from: 'technology',  to: 'touch',       color: '#e5b842', curve: 15 },
