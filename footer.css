@@ -1,0 +1,180 @@
+/* ---------- Footer ---------- */
+.footer {
+  --f-bg: #f0f0f0; --ink: #222; --ground: 30px;
+  --mb-w: clamp(100px, 9vw, 132px); --mb-h: calc(var(--mb-w) * 1.7);   /* mailbox size */
+        /* --ground = how far the ground line sits above the bottom edge */
+  position: relative; margin: 0; min-height: calc(var(--mb-h) + var(--ground) + 125px);   /* always tall enough that the mailbox never covers the text */
+  padding: 44px 0 0 68px; background: var(--f-bg); color: var(--ink);
+  border-radius: 0; font-family: "Poppins", system-ui, sans-serif;
+  overflow: hidden; user-select: none;
+}
+.footer h2 { font-size: 28px; font-weight: 700; line-height: 1.1; }
+.footer h2 small { font-size: 15px; font-weight: 400; margin-left: 4px; }
+.footer .made { font-size: 14px; margin-top: 6px; }
+
+/* ground line */
+.footer .ground { position: absolute; left: 40px; right: 40px; bottom: var(--ground); height: 1px; background: #999; }
+
+/* postcard: the links are written on its address lines (text only, so no company logos are needed) */
+.postcard {
+  position: absolute; right: clamp(24px, 6vw, 90px); top: 34px; width: clamp(420px, 44vw, 540px);
+  display: grid; grid-template-columns: 1fr 1.2fr;
+  padding: 16px 22px 14px; background: #fffdf8; border-radius: 4px;
+  box-shadow: 0 6px 16px rgba(0,0,0,.16); transform: rotate(-1.5deg);
+  --line: #cfcac1; --row: 32px;                          /* --row = height of each writing line */
+}
+.pc-msg  { position: relative; padding-right: 20px; border-right: 1px solid var(--line); }
+.pc-side { position: relative; padding-left: 20px; }
+.pc-hi   { font-weight: 700; font-size: 15px; height: 52px; padding-top: 4px; transition: color .2s; }   /* top zone: greeting / status on the left, stamp on the right */
+.pc-hi.ok  { color: #b03a7f; }
+.pc-hi.err { color: #c0392b; }
+/* contact form (name, email and a short note, written on the ruled lines) */
+.pc-msg input:not(.pc-trap), .pc-msg textarea {
+  display: block; width: 100%; box-sizing: border-box; margin: 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
+  background: transparent; color: var(--ink); font: inherit; font-size: 13.5px; outline: none; transition: border-color .2s;
+}
+.pc-msg input:not(.pc-trap) { height: var(--row); padding: 0; }
+.pc-msg textarea {
+  height: calc(var(--row) * 2); padding: 0 78px 0 0; line-height: var(--row); resize: none; border-bottom: 0;
+  background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--row) - 1px), var(--line) calc(var(--row) - 1px) var(--row)) local;
+  box-shadow: inset 0 -1px 0 var(--line); scrollbar-width: none;
+}
+.pc-msg textarea::-webkit-scrollbar { display: none; }
+.pc-msg ::placeholder { color: #aaa49b; }
+.pc-msg input:not(.pc-trap):focus { border-bottom-color: #b03a7f; }
+.pc-msg textarea:focus { box-shadow: inset 0 -1px 0 #b03a7f; }
+.pc-trap { position: absolute; left: -9999px; width: 0; height: 0; opacity: 0; }           /* spam trap: people never see or fill this */
+.pc-send {
+  position: absolute; right: 20px; bottom: 3px; padding: 3px 13px; line-height: 1.2; border: 0; border-radius: 999px;
+  background: var(--pink, #c677a5); color: #fff; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+  transition: transform .2s, background .2s, opacity .2s;
+}
+.pc-send:hover, .pc-send:focus-visible { background: #b03a7f; transform: translateY(-2px) rotate(-2deg); outline: none; }
+.pc-send:disabled { opacity: .55; cursor: default; transform: none; }
+
+.pc-stamp { position: absolute; top: -4px; right: 0; width: 40px; transform: rotate(4deg); }
+.pc-lines { list-style: none; margin: 52px 0 0; padding: 0; }
+.pc-lines a {
+  display: flex; align-items: flex-end; height: var(--row); padding-bottom: 3px;
+  border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none;
+  font-size: 13.5px; white-space: nowrap; gap: 9px; transition: color .2s, border-color .2s, transform .2s;
+}
+.pc-ico { width: 15px; height: 15px; flex: none; fill: currentColor; margin-bottom: 1px; }
+.pc-lines a span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.pc-lines a:hover, .pc-lines a:focus-visible { color: #b03a7f; border-color: #b03a7f; transform: translateX(3px); outline: none; }
+
+/* mailbox */
+.mailbox {
+  position: absolute; left: 44px; bottom: calc(var(--ground) - 3px);
+  width: var(--mb-w); aspect-ratio: 100 / 170;
+  padding: 0; border: 0; background: none; cursor: pointer; z-index: 2;
+  transition: transform .3s cubic-bezier(.2,.9,.3,1.4); transform-origin: 40% 100%;
+}
+.mailbox svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.mailbox:hover, .mailbox:focus-visible { transform: rotate(-2deg); outline: none; }
+.mailbox:focus-visible { filter: drop-shadow(0 0 0 #222) drop-shadow(0 0 3px #b03a7f); }
+.mailbox .flag { transform-origin: 58px 22px; transform: rotate(-75deg); transition: transform .45s cubic-bezier(.3,1.5,.5,1); }
+.mailbox:hover .flag, .mailbox:focus-visible .flag, .mailbox.up .flag { transform: rotate(0deg); }
+.mailbox .door { transform-box: fill-box; transform-origin: 100% 50%; transition: transform .35s cubic-bezier(.3,1.3,.5,1); }
+.mailbox.open .door { transform: scaleX(.12); }
+
+/* letters (created by the script) */
+.letter {
+  position: absolute; width: 46px; height: 33px; z-index: 3; cursor: grab; touch-action: none;
+  transform: rotate(var(--rot, 0deg));
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,.22));
+  transition: transform .2s;
+}
+.letter:hover { transform: rotate(var(--rot, 0deg)) translateY(-4px) scale(1.1); }
+.letter.drag { cursor: grabbing; z-index: 20; transition: none; transform: rotate(var(--rot, 0deg)) scale(1.18); filter: drop-shadow(0 8px 8px rgba(0,0,0,.3)); }
+.letter.fall { transition: top .55s cubic-bezier(.3,1.6,.5,1), transform .2s; }
+.letter svg { width: 100%; height: 100%; display: block; pointer-events: none; }
+
+.hint { position: absolute; left: calc(var(--mb-w) + 58px); bottom: calc(var(--ground) + var(--mb-h) * .72);   /* beside the mailbox, clear of the letters on the ground */
+   font-size: 11px; color: #888; transition: opacity .4s; pointer-events: none; }
+.hint.gone { opacity: 0; }
+
+@media (max-width: 700px) {
+  .footer { padding: 32px 20px 90px 24px; min-height: 0; }
+  .postcard { position: static; width: auto; margin: 22px 0 0 calc(var(--mb-w) + 36px); grid-template-columns: 1fr; }
+  .pc-msg { border-right: 0; padding: 0 0 18px; }
+  .pc-side { padding-left: 0; }
+  .pc-hi { height: auto; margin-bottom: 6px; }
+  .pc-lines { margin-top: 44px; }
+  .pc-lines a { font-size: 12px; overflow: hidden; text-overflow: ellipsis; }
+  .footer .ground { left: 16px; right: 16px; }
+  .mailbox { left: 20px; }
+  .hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mailbox, .mailbox .flag, .mailbox .door, .pc-lines a, .letter, .letter.fall { transition: none; }
+}
+
+#footer.footer {
+  --f-bg: #f0f0f0;
+  --ink: #222;
+  --ground: 30px;
+  --mb-w: clamp(100px, 9vw, 132px);
+  --mb-h: calc(var(--mb-w) * 1.7);
+
+  position: relative;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  text-align: left;
+  box-sizing: border-box;
+  min-height: calc(var(--mb-h) + var(--ground) + 125px);
+  padding: 44px 0 0 68px;
+  background: var(--f-bg);
+  color: var(--ink);
+  border: 0;
+  border-radius: 0;
+  font-family: "Poppins", system-ui, sans-serif;
+  overflow: hidden;
+  user-select: none;
+}
+
+#footer.footer h2,
+#footer.footer .made {
+  text-align: left;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+#footer.footer .ground {
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  bottom: var(--ground);
+  height: 1px;
+  border: 0;
+  padding: 0;
+  background: #999;
+}
+
+/* 1. Tighten the gap between your name and "made with 💌" */
+#footer.footer h2 {
+  margin: 0;
+  line-height: 1.1;
+}
+
+#footer.footer .made {
+  margin: 4px 0 0; /* adjust 4px up or down if you want it tighter/looser */
+  line-height: 1.3;
+}
+
+/* 2. Lock the postcard note (textarea) to 2 ruled lines */
+#footer.footer .pc-msg textarea {
+  height: calc(var(--row) * 2);
+  min-height: 0;
+  max-height: calc(var(--row) * 2);
+  padding: 0 78px 0 0;
+  line-height: var(--row);
+  box-sizing: border-box;
+}
+
+
+#footer.footer {
+  --f-bg: #f9eef3;   /* Deep twilight slate (or #355070 from your header) */
+  /* ...keep everything else the same... */
+}

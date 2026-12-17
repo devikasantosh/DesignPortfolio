@@ -13,9 +13,9 @@
         href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400&family=Playfair+Display:wght@700&display=swap"
         rel="stylesheet">
 
-</head>
+<link rel="stylesheet" href="header.css"></head>
 
-<body>
+<body class="projects-page">
 
     <header>
         <a href="index.html">
@@ -28,21 +28,40 @@
                 <li class="active"><a href="projects.html">Projects</a></li>
                 <li><a href="about.html">About</a></li>
                 <li><a href="contact.html">Résumé</a></li>
-            </ul>
-        </nav>
+            </ul>        </nav>
     </header>
     <main class="page">
         <h1 class="dark">Projects</h1>
-        <nav class="section-links" aria-label="Project sections">
-            <a href="#featured">Featured</a>
-            <a href="#experience">Experience Design</a>
-            <a href="#games">Games</a>
-            <a href="#design">Design &amp; Technical Art</a>
-        </nav>
+
+        
+<div class="filter-container">
+
+  <div class="filter-group">
+    <span class="filter-label">Domain</span>
+    <button class="filter-button" data-group="domain" data-filter="lbe">LBE</button>
+    <button class="filter-button" data-group="domain" data-filter="games">Games</button>
+    <button class="filter-button" data-group="domain" data-filter="other">Other</button>
+  </div>
+
+  <div class="filter-group">
+    <span class="filter-label">Roles & Skills</span>
+    <button class="filter-button" data-group="skills" data-filter="experience-design">Experience Design</button>
+    <button class="filter-button" data-group="skills" data-filter="ui">UI</button>
+    <button class="filter-button" data-group="skills" data-filter="narrative">Narrative</button>
+    <button class="filter-button" data-group="skills" data-filter="production">Production</button>
+    <button class="filter-button" data-group="skills" data-filter="programming">Programming</button>
+    <button class="filter-button" data-group="skills" data-filter="concept">Concept</button>
+    <button class="filter-button" data-group="skills" data-filter="art">Art</button>
+    <button class="filter-button active" data-filter="all">Clear Filters</button>
+  </div>
+
+
+</div>
+
         <div class="group" id="featured">
             <h2 class="dark">Featured</h2>
             <section class="featured">
-                <a href="encore.html" class="project LBE">
+                <a href="encore.html" class="project LBE" data-filters="lbe experience-design narrative art">
                     <div class="project-image">
                         <img src="Assets/encore-cover.png" alt="Experience Design">
                         <span class="ribbon">Client Project</span>
@@ -66,13 +85,15 @@
                                 <span class="keyword">Narrative</span>
                                 <span class="keyword">Prop Design</span>
                                 <span class="keyword">Fabrication</span>
+                                <span class="keyword">Experiential Graphic Design</span>
+                                <span class="keyword">3D Printing</span>
                             </div>
 
 
                         </div>
                     </div>
                 </a>
-                <a href="littleowl.html" class="project LBE UI pgm">
+                <a href="littleowl.html" class="project LBE UI pgm" data-filters="lbe games experience-design ui concept programming">
                     <div class="project-image">
                         <img src="Assets/LittleOwl/owl-cover.png" alt="Experience Design" width="300">
                         <span class="ribbon">Client Project</span>
@@ -102,7 +123,7 @@
                     </div>
                 </a>
 
-                <a href="midway.html" class="project LBE production">
+                <a href="midway.html" class="project LBE production" data-filters="lbe experience-design narrative production">
                     <div class="project-image">
                         <img src="Assets/midway-resized-cover.png" alt="Experience Design" width="300">
                         <span class="ribbon">Client Project</span>
@@ -143,12 +164,15 @@
 
             <section class="project-grid">
 
-                <a href="transformational.html" class="project LBE">
+                <a href="transformational.html" class="project LBE" data-filters="lbe experience-design narrative concept">
                     <div class="project-image">
                         <img src="Assets/transformational.gif" alt="Transformational Design">
                     </div>
                     <div class="project-info">
                         <h2>When the Voices Fade</h2>
+                        <div class="keyword-roles">
+                            <span class="keyword-role">Experience Designer</span>
+                        </div>
                         <p class="tagline">Transformational design pitch for an exhibit highlighting human complicity
                             created as part of CMU's Entertainment Technology Fundamentals class.</p>
                         <div class="keywords">
@@ -160,7 +184,7 @@
                         </div>
                     </div>
                 </a>
-                <a href="conceptdesign.html" class="project LBE games art">
+                <a href="conceptdesign.html" class="project LBE games art" data-filters="lbe games concept art ui">
                     <div class="project-image">
                         <img src="Assets/concept-cover.png" alt="Concept Design" width="300">
                     </div>
@@ -184,7 +208,7 @@
                         </div>
                     </div>
                 </a>
-                <a href="touchdesigner.html" class="project LBE technical-art pgm">
+                <a href="touchdesigner.html" class="project LBE technical-art pgm" data-filters="lbe experience-design programming">
                     <div class="project-image">
                         <img src="Assets/td_cover.gif" alt="Experience Design" width="300">
                     </div>
@@ -208,34 +232,51 @@
                         </div>
                     </div>
                 </a>
-                <a href="experiencedesign-new.html" class="project LBE pgm">
+                <a href="escaperoom.html" class="project LBE pgm" data-filters="lbe experience-design programming narrative">
                     <div class="project-image">
-                        <img src="Assets/ExperienceDesign/experiencedesign-cover-2.png" alt="Experience Design"
-                            width="300">
+                        <img src="Assets/ExperienceDesign/experiencedesign-cover-2.png" alt="Experience Design" width="300">
+                        <span class="ribbon">Showcased at CMU Fall Festival 2025</span>
                     </div>
                     <div class="project-info">
-                        <h2>Experience Design - CMU53613</h2>
+                        <h2>The Curse - Escape Room</h2>
                         <div class="keyword-roles">
-                            <span class="keyword-role">Experience Designer</span>
                             <span class="keyword-role">Programmer</span>
-                            <span class="keyword-role">Environment Designer</span>
-                            <span class="keyword-role">Voice Actor</span>
-                            <span class="keyword-role">Foley Artist</span>
+                            <span class="keyword-role">Experience Designer</span>
                         </div>
-                        <p class="tagline">Projects from Experience Design (CMU ETC53613) taught by Ruth Comley.</p>
-                        <p class="tagline">Includes an escape room, a dark ride, an artistic lighting show, projection
-                            mapping,
-                            and
-                            binaural audio recording.</p>
+                        <p class="tagline">A narrative-driven escape room using an Egyptian tomb set with sensors embedded on the floors and walls, and DMX lighting set up in the space. We were tasked with utilising the kiosk and the tomb to create an immersive escape room experience.</p>
                         <div class="keywords">
                             <div class="keyword-topics">
-                                <span class="keyword">Experience Design</span>
+                                <span class="keyword">Unity</span>
+                                <span class="keyword">Show Control Systems</span>
+                                <span class="keyword">DMX Lighting</span>
                             </div>
                         </div>
                     </div>
                 </a>
 
-                <a href="thankyoufor.html" class="project LBE art">
+                <a href="darkride.html" class="project LBE pgm" data-filters="lbe games experience-design programming">
+                    <div class="project-image">
+                        <img src="Assets/ExperienceDesign/manor-resized-cover.png" alt="Experience Design" width="300">
+                        <span class="ribbon">Showcased at CMU Fall Festival 2025</span>
+                    </div>
+                    <div class="project-info">
+                        <h2>The Manor - A Dark Ride</h2>
+                        <div class="keyword-roles">
+                            <span class="keyword-role">Experience Designer</span>
+                            <span class="keyword-role">Environment Designer</span>
+                        </div>
+                        <p class="tagline">A Ghostbusters-inspired CAVE VR comedy-horror dark ride.<br><br> You're a rookie ghostbuster, tasked with finding five glowing orbs hidden throughout a haunted manor and releasing ghosts trapped in each zone by solving a cooperative puzzle. </p>
+                        <div class="keywords">
+                            <div class="keyword-topics">
+                                <span class="keyword">Unity</span>
+                                <span class="keyword">Show Control Systems</span>
+                                <span class="keyword">Playtesting</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="thankyoufor.html" class="project LBE art" data-filters="lbe experience-design concept art">
                     <div class="project-image">
                         <img src="Assets/ty-resized-cover.png" alt="Project 2 Thumbnail">
                         <span class="ribbon">Museum Collaborator</span>
@@ -272,7 +313,7 @@
                 </a>
 
 
-                <a href="legomaps.html" class="project LBE technical-art art">
+                <a href="legomaps.html" class="project LBE technical-art art" data-filters="lbe experience-design programming art">
                     <div class="project-image">
                         <img src="Assets/Lego/prideCover.gif" alt="Project 2 Thumbnail">
                     </div>
@@ -303,7 +344,7 @@
             <section class="project-grid">
 
 
-                <a href="deerstranger.html" class="project games production pgm">
+                <a href="deerstranger.html" class="project games production pgm" data-filters="games production programming">
                     <div class="project-image">
                         <img src="Assets\craig.png" alt="Project 2 Thumbnail">
                     </div>
@@ -336,7 +377,7 @@
 
 
 
-                <a href="twotofoxtrot.html" class="project games production UI pgm">
+                <a href="twotofoxtrot.html" class="project games production UI pgm" data-filters="games ui production programming">
                     <div class="project-image">
                         <img src="Assets\twotofoxtrotimg.png" alt="Project 2 Thumbnail">
                     </div>
@@ -367,7 +408,7 @@
                         </div>
                     </div>
                 </a>
-                <a href="maskofthereddeath.html" class="project games art">
+                <a href="maskofthereddeath.html" class="project games art" data-filters="games art">
                     <div class="project-image">
                         <img src="Assets/GGJ-resized-cover.png" alt="Project 2 Thumbnail">
                         <span class="ribbon">Award Winner</span>
@@ -408,7 +449,7 @@
 
 
 
-                <a href="treasurefalls.html" class="project games pgm">
+                <a href="treasurefalls.html" class="project games pgm" data-filters="games programming">
                     <div class="project-image">
                         <img src="Assets\Treasure Falls.PNG" alt="Project 2 Thumbnail">
                     </div>
@@ -430,9 +471,10 @@
                     </div>
                 </a>
 
-                <a href="thecatmeowspa.html" class="project games pgm">
+                <a href="thecatmeowspa.html" class="project games pgm" data-filters="games programming">
                     <div class="project-image">
                         <img src="Assets\CatMeowSpa.png" alt="Project 2 Thumbnail">
+                        <span class="ribbon">Showcased at CMU Fall Festival 2024</span>
                     </div>
                     <div class="project-info">
                         <h2>The Cat Meow Spa</h2>
@@ -451,7 +493,7 @@
                     </div>
                 </a>
 
-                <a href="signlanguage.html" class="project games pgm">
+                <a href="signlanguage.html" class="project games pgm" data-filters="games experience-design ui programming">
                     <div class="project-image">
                         <img src="Assets\Frame 7.png" alt="Project 1 Thumbnail">
                     </div>
@@ -474,6 +516,28 @@
                         </div>
                     </div>
                 </a>
+
+                <a href="playground.html" class="project games UI" data-filters="games ui">
+                    <div class="project-image">
+                        <img src="Assets/DW - 2.png" alt="Project 2 Thumbnail">
+                    </div>
+                    <div class="project-info">
+                        <h2>Game UI Explorations</h2>
+                        <div class="keyword-roles">
+                            <span class="keyword-role">UI Designer</span>
+                        </div>
+                        <p class="tagline">Exploring game UI concepts, diegetic HUDs, menus, motion design, and interactive prototypes across different genres and visual styles. </p>
+                        <div class="keywords">
+                            <div class="keyword-topics">
+                                <span class="keyword-topic">Games</span>
+                                <span class="keyword">Figma</span>
+                                <span class="keyword">Unity</span>
+                                <span class="keyword">After Effects</span>
+                                <span class="keyword">Protopie</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
             </section>
         </div>
         <div class="group" id="design">
@@ -481,7 +545,7 @@
             <h2 class="dark">Design, Technical Art, and Other</h2>
             <section class="project-grid">
 
-                <a href="ui.html" class="project UI">
+                <a href="ui.html" class="project UI" data-filters="other ui">
                     <div class="project-image">
                         <img src="Assets/uicover.png" alt="Project 3 Thumbnail" width="100">
                     </div>
@@ -502,7 +566,7 @@
                         </div>
                     </div>
                 </a>
-                <a href="marketing.html" class="project UI production">
+                <a href="marketing.html" class="project UI production" data-filters="other production art">
                     <div class="project-image">
                         <img src="Assets/marketing-cover-1.png" alt="Project 3 Thumbnail" width="100">
                     </div>
@@ -531,7 +595,7 @@
 
 
 
-                <a href="fabrication.html" class="project LBE art">
+                <a href="fabrication.html" class="project LBE art" data-filters="lbe concept art">
                     <div class="project-image">
                         <img src="Assets/fabrication-cover.png" alt="Project 3 Thumbnail" width="100">
                         <span class="ribbon">Client Project</span>
@@ -551,7 +615,7 @@
                     </div>
                 </a>
 
-                <a href="arduino.html" class="project technical-art LBE pgm">
+                <a href="arduino.html" class="project technical-art LBE pgm" data-filters="lbe programming">
                     <div class="project-image">
                         <img src="Assets\workingvid.gif" alt="Archeological Ruins Generator Tool">
                     </div>
@@ -569,7 +633,7 @@
                         </div>
                     </div>
                 </a>
-                <a href="archeology.html" class="project technical-art pgm">
+                <a href="archeology.html" class="project technical-art pgm" data-filters="other programming art">
                     <div class="project-image">
                         <img src="Assets/mayacover.png" alt="Archeological Ruins Generator Tool">
                     </div>
@@ -591,7 +655,7 @@
                         </div>
                     </div>
                 </a>
-                <a href="naturalvariety.html" class="project technical-art pgm">
+                <a href="naturalvariety.html" class="project technical-art pgm" data-filters="other programming art">
                     <div class="project-image">
                         <img src="Assets/mayacover2.png" alt="Project 2 Thumbnail" width="300">
                     </div>
@@ -613,7 +677,7 @@
                         </div>
                     </div>
                 </a>
-                <a href="art.html" class="project art">
+                <a href="art.html" class="project art" data-filters="other art">
                     <div class="project-image">
                         <img src="Assets/art.gif" alt="Project 3 Thumbnail" width="100">
                     </div>
@@ -665,6 +729,7 @@
     </div>
   </footer>
     <script src="script.js"></script>
+    <script src="projects-filters.js"></script>
 </body>
 
 </html>

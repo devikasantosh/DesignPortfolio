@@ -487,3 +487,4 @@ galleryImage.addEventListener("click", function () {
     }
     galleryImage.style.transform = `scale(${zoomLevel})`;
 });
+

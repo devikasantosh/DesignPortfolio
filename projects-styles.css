@@ -468,3 +468,313 @@ h2.dark {
   width: 2rem;
   height: 2rem;
 }
+
+
+
+
+.filter-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap; /* Ensures it looks good on mobile */
+  margin: 40px 0; /* Increased margin to separate it from other content */
+  gap: 15px;      /* Uses gap instead of margin for better spacing control */
+}
+
+.filter-button {
+  background-color: #f0f0f0; /* Lighter base to make it look clickable */
+  color: #333;
+  padding: 15px 35px;        /* Much wider and taller padding */
+  border: 2px solid #355070; /* Adds a border so it doesn't disappear */
+  cursor: pointer;
+  border-radius: 50px;       /* Pill shape makes it look more like a "UI" element */
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;          /* Bolder text */
+  font-size: 1.1rem;         /* Slightly larger font size */
+  transition: all 0.3s ease; /* Smooth hover effects */
+  text-transform: uppercase; /* Makes it feel more professional/noticeable */
+  letter-spacing: 1px;
+}
+
+/* Hover Effect: Give the user immediate feedback */
+.filter-button:hover {
+  background-color: #355070;
+  color: white;
+  transform: translateY(-3px); /* Subtle lift effect */
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.filter-button.active {
+  /* Use the gradient you already have, but make it vibrant */
+  background: linear-gradient(90deg, #355070, #6d597a, #b56576, #e56b6f);
+  border-color: rgba(255, 255, 255, 0.8); 
+  color: white;
+  box-shadow: 0 4px 15px rgba(109, 89, 122, 0.4);
+  transform: scale(1.05); /* Make the active button slightly larger */
+}
+
+.project.hidden {
+    display: none;
+  }
+
+  
+.sticky-breadcrumbs {
+  position: sticky;
+  top: 0; /* Sticks to the top of the viewport */
+  z-index: 100; /* Keeps it above other content */
+  background-color: #ffffff; /* Solid background prevents text overlap */
+  padding: 12px 16px;
+  border-bottom: 1px solid #e0e0e0;
+  font-size: 14px;
+    color: #555;
+    padding: 10px 20px;
+    background: #f9f9f9;
+    border-radius: 5px;
+
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.sticky-breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sticky-breadcrumbs li + li::before {
+  content: ">";
+  margin: 0 8px;
+  color: #666;
+}
+
+.sticky-breadcrumbs a{
+    text-decoration: none;
+    color: #0077cc;
+    font-weight: 500;
+}
+
+
+.sticky-breadcrumbs a:hover {
+    text-decoration: underline;
+}
+
+.sticky-breadcrumbs [aria-current="page"] {
+    color: #333;
+    font-weight: bold;
+}
+
+
+/* FILTER WRAPPER */
+.filter-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    margin: 30px 0;
+    padding: 20px 24px;
+    border: 1px solid rgba(37, 36, 34, 0.2);
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+/* FILTER GROUPS */
+.filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+/* GROUP LABELS */
+.filter-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #77736b;
+    margin-right: 6px;
+}
+
+/* FILTER BUTTONS */
+.filter-button {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 8px 15px;
+    border: 1px solid rgba(37, 36, 34, 0.25);
+    border-radius: 30px;
+    background: transparent;
+    color: #252422;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+/* HOVER */
+.filter-button:hover {
+    border-color: #252422;
+    background: #8e8e8e;
+    color: #fcfbec;
+}
+
+/* ACTIVE */
+.filter-button.active {
+    background: #252422;
+    border-color: #252422;
+    color: #f6f4d2;
+}
+
+/* CLEAR FILTERS */
+.filter-button[data-filter="all"] {
+    font-size: 0.72rem;
+    padding: 7px 13px;
+    border-style: dashed;
+    opacity: 0.75;
+}
+
+.filter-button[data-filter="all"].active {
+    border-style: solid;
+    opacity: 1;
+}
+
+/* HIDDEN PROJECTS */
+.project.hidden {
+    display: none !important;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .filter-container {
+        gap: 18px;
+        padding: 16px;
+    }
+
+    .filter-group {
+        gap: 7px;
+    }
+
+    .filter-label {
+        flex-basis: 100%;
+        margin-bottom: 3px;
+    }
+
+    .filter-button {
+        font-size: 0.72rem;
+        padding: 7px 12px;
+    }
+}
+
+/* EMPTY FILTER STATE */
+.empty-filter-message {
+    display: none;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 55px 20px;
+    text-align: center;
+    color: #252422;
+}
+
+.empty-filter-message h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.empty-filter-message p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    line-height: 1.7;
+    opacity: 0.7;
+}
+
+/* CLEAR FILTERS - DISTINCT STYLE */
+.filter-button[data-filter="all"] {
+    color: #b56576;
+    border:#b56576 lid #b56576;
+    font-weight: 600;
+    border-style: solid;
+    opacity: 1;
+    margin-left: 8px;
+}
+
+.filter-button[data-filter="all"]:hover {
+    background: #b56576;
+    color: #f6f4d2;
+    border-color: #b56576;
+}
+
+.filter-button[data-filter="all"].active {
+    background: #b56576;
+    color: #ffffff;
+    border-color: #b56576;
+}
+
+/* =========================================================
+   PROJECTS PAGE LAYOUT (only affects <body class="projects-page">)
+   ========================================================= */
+.projects-page {
+    --gutter: clamp(20px, 4vw, 48px);
+}
+
+/* 1. Slim header: name left, navigation right */
+.projects-page header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 24px;
+    padding: 12px max(var(--gutter), calc((100% - 1200px) / 2));
+}
+
+.projects-page header > a { text-align: left; }
+.projects-page header h1 { font-size: 1.6em; text-align: left; }
+.projects-page header p { font-size: 0.85em; margin: 2px 0 0; }
+.projects-page header nav ul { margin: 0; }
+
+/* 2. Lighter filters: no box, left-aligned */
+.projects-page .filter-container {
+    align-items: flex-start;
+    gap: 10px;
+    margin: 20px 0 0;
+    padding: 0;
+    border: none;
+}
+
+.projects-page .filter-label { min-width: 110px; }
+
+/* Clear Filters as a text link */
+.projects-page .filter-button[data-filter="all"],
+.projects-page .filter-button[data-filter="all"]:hover,
+.projects-page .filter-button[data-filter="all"].active {
+    background: none;
+    border: none;
+    box-shadow: none;
+    transform: none;
+    padding: 8px 4px;
+    color: var(--accent-dark);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.projects-page .filter-button[data-filter="all"].active {
+    color: var(--muted);
+    text-decoration: none;
+}
+
+/* 3. Wider side margins (content still caps at 1200px) */
+.projects-page .page {
+    box-sizing: border-box;
+    max-width: calc(1200px + 2 * var(--gutter));
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+}
