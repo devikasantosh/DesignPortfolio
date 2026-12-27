@@ -1,18 +1,19 @@
 const filterButtons = document.querySelectorAll('.filter-button');
 const projects = document.querySelectorAll('.project');
+const filterContainer = document.querySelector('.filter-container');
 
-// EMPTY STATE MESSAGE (one under each section heading)
-const groups = document.querySelectorAll('.group');
+// CREATE GLOBAL EMPTY STATE MESSAGE IN JS
+const noResultsMsg = document.createElement('div');
+noResultsMsg.id = 'no-results-message';
+noResultsMsg.className = 'empty-filter-message';
+noResultsMsg.innerHTML = `
+    <h3>Hmm, nothing matches those filters!</h3>
+    <p>Try clearing or mixing up your filters to discover more projects.</p>
+`;
 
-groups.forEach(group => {
-    const emptyMessage = document.createElement('div');
-    emptyMessage.className = 'empty-filter-message';
-    emptyMessage.innerHTML = `
-        <h3>Hmm, nothing in this collection!</h3>
-        <p>Try mixing up your filters to discover more projects.</p>
-    `;
-    group.appendChild(emptyMessage);
-});
+if (filterContainer) {
+    filterContainer.insertAdjacentElement('afterend', noResultsMsg);
+}
 
 const selectedDomains = new Set();
 const selectedSkills = new Set();
@@ -37,9 +38,12 @@ function loadSavedFilters() {
 
 // UPDATE PROJECT VISIBILITY
 function updateProjectFilters() {
+    const isFiltering = selectedDomains.size > 0 || selectedSkills.size > 0;
+
+    // Toggle flat unified layout (hides section headings via CSS)
+    document.body.classList.toggle('is-filtering', isFiltering);
 
     projects.forEach(project => {
-
         const projectFilters = (project.dataset.filters || '')
             .split(' ')
             .filter(Boolean);
@@ -64,26 +68,17 @@ function updateProjectFilters() {
         project.classList.toggle('hidden', !matches);
     });
 
-    // Show a section's message only when all of its projects are hidden
-    groups.forEach(group => {
-        const hasVisibleProjects =
-            group.querySelector('.project:not(.hidden)') !== null;
-
-        group.querySelector('.empty-filter-message').style.display =
-            hasVisibleProjects ? 'none' : 'block';
-    });
+    // Show global empty message only if zero projects match across the entire page
+    const hasAnyVisible = document.querySelector('.project:not(.hidden)') !== null;
+    noResultsMsg.style.display = hasAnyVisible ? 'none' : 'block';
 
     // UPDATE ACTIVE BUTTON STYLING
     filterButtons.forEach(button => {
-
         const filter = button.dataset.filter;
         const group = button.dataset.group;
 
         if (filter === 'all') {
-            button.classList.toggle(
-                'active',
-                selectedDomains.size === 0 && selectedSkills.size === 0
-            );
+            button.classList.toggle('active', !isFiltering);
         } else {
             const selectedSet = group === 'domain'
                 ? selectedDomains
@@ -102,9 +97,7 @@ function updateProjectFilters() {
 
 // FILTER BUTTON CLICK EVENTS
 filterButtons.forEach(button => {
-
     button.addEventListener('click', () => {
-
         const filter = button.dataset.filter;
         const group = button.dataset.group;
 
@@ -112,7 +105,6 @@ filterButtons.forEach(button => {
             selectedDomains.clear();
             selectedSkills.clear();
         } else {
-
             const selectedSet = group === 'domain'
                 ? selectedDomains
                 : selectedSkills;

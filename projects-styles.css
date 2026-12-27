@@ -781,3 +781,40 @@ h2.dark {
     padding-left: var(--gutter);
     padding-right: var(--gutter);
 }
+
+/* =========================================================
+   FLAT UNIFIED GRID WHEN FILTERING IS ACTIVE
+   (Featured projects keep their full-width banner layout)
+   ========================================================= */
+
+/* Turn .page into a 3-column grid while filtering */
+.projects-page.is-filtering .page {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+/* Keep the page title, filter bar, and empty message spanning full width */
+.projects-page.is-filtering h1.dark,
+.projects-page.is-filtering .filter-container,
+.projects-page.is-filtering #no-results-message {
+    grid-column: 1 / -1;
+}
+
+/* Hide all section headings when filtering */
+.projects-page.is-filtering .group > h2.dark {
+    display: none;
+}
+
+/* Dissolve the section wrappers so all matching cards flow into one grid */
+.projects-page.is-filtering .group,
+.projects-page.is-filtering .featured,
+.projects-page.is-filtering .project-grid {
+    display: contents;
+}
+
+/* Keep Featured project cards at their full-width horizontal banner size */
+.projects-page.is-filtering .featured .project {
+    grid-column: 1 / -1;
+}
